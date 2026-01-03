@@ -1,0 +1,23 @@
+<resources>
+    <string name="app_name">脑析智诊</string>
+
+
+    <string name="souSuo">&#xe601;</string>
+    <string name="dianZan">&#xe600;</string>
+    <string name="pingLun">&#xe891;</string>
+
+    <string name="shouYe">&#xe751;</string>
+    <string name="woDe">&#xe8a0;</string>
+    <string name="AIshuShou">&#xe622;</string>
+
+    <!-- 日期范围选项 -->
+    <string-array name="date_ranges">
+        <item>全部数据</item>
+        <item>最近7天</item>
+        <item>最近30天</item>
+        <item>最近3个月</item>
+        <item>最近6个月</item>
+        <item>最近1年</item>
+        <item>自定义</item>
+    </string-array>
+</resources>

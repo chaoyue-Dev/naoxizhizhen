@@ -1,0 +1,1855 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F7FA"
+    tools:context=".MainActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- 标题栏 - 现代化设计 -->
+        <LinearLayout
+            android:id="@+id/titleLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#3F51B5"
+        android:padding="16dp"
+        android:layout_marginBottom="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingBottom="8dp">
+
+            <ImageButton
+                android:id="@+id/btnBack"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/ic_arrow_left"
+                android:background="@android:color/transparent"
+                android:layout_marginEnd="16dp"
+                android:contentDescription="返回" />
+
+            <TextView
+                android:id="@+id/tvDataTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="医疗数据分析"
+                android:textColor="#FFFFFF"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="4dp"/>
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="实时统计与可视化"
+            android:textColor="#FFFFFF"
+        android:textSize="16sp"
+        android:layout_marginBottom="8dp"
+        android:layout_marginStart="40dp"/>
+
+        <View
+            android:layout_width="100dp"
+            android:layout_height="3dp"
+            android:background="#FFFFFF"
+        android:layout_marginBottom="16dp"
+        android:layout_marginStart="40dp"/>
+    </LinearLayout>
+        
+        <!-- 数据源切换按钮 - 新添加 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="16dp">
+            
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnHospitalData"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="本院数据"
+                android:textColor="#FFFFFF"
+                app:backgroundTint="#3F51B5"
+                app:cornerRadius="8dp"
+                android:layout_marginEnd="8dp"/>
+                
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnNationalData"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="全国数据"
+                android:textColor="#3F51B5"
+                app:backgroundTint="#FFFFFF"
+                app:strokeColor="#3F51B5"
+                app:strokeWidth="1dp"
+                app:cornerRadius="8dp"/>
+        </LinearLayout>
+
+        <!-- 日期筛选卡片 - 现代化设计 -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/dateFilterCardView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="4dp"
+            android:layout_marginBottom="16dp">
+            
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+                
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="12dp">
+                    
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@android:drawable/ic_menu_recent_history"
+                        app:tint="#3F51B5"
+                        android:layout_gravity="center_vertical"
+                        android:layout_marginEnd="8dp"/>
+                    
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="时间筛选"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:textColor="#3F51B5"/>
+                </LinearLayout>
+                
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardCornerRadius="8dp"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="1dp"
+                    app:strokeColor="#E0E0E0"
+                    android:layout_marginBottom="12dp">
+                    
+                    <Spinner
+                        android:id="@+id/spinnerDateRange"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
+                        android:background="@null"/>
+                </com.google.android.material.card.MaterialCardView>
+                
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="12dp">
+                    
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:layout_marginEnd="8dp">
+                        
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="开始日期"
+                            android:textSize="14sp"
+                            android:textColor="#757575"
+                            android:layout_marginBottom="4dp"/>
+                        
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnStartDate"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="选择开始日期"
+                            android:textSize="14sp"
+                            android:textColor="#3F51B5"
+                            app:backgroundTint="#F5F7FA"
+                            app:strokeColor="#3F51B5"
+                            app:strokeWidth="1dp"
+                            app:cornerRadius="8dp"
+                            app:icon="@android:drawable/ic_menu_my_calendar"
+                            app:iconTint="#3F51B5"
+                            app:iconGravity="textStart"/>
+                    </LinearLayout>
+                    
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+                        
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="结束日期"
+                            android:textSize="14sp"
+                            android:textColor="#757575"
+                            android:layout_marginBottom="4dp"/>
+                        
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnEndDate"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="选择结束日期"
+                            android:textSize="14sp"
+                            android:textColor="#3F51B5"
+                            app:backgroundTint="#F5F7FA"
+                            app:strokeColor="#3F51B5"
+                            app:strokeWidth="1dp"
+                            app:cornerRadius="8dp"
+                            app:icon="@android:drawable/ic_menu_my_calendar"
+                            app:iconTint="#3F51B5"
+                            app:iconGravity="textStart"/>
+                    </LinearLayout>
+                </LinearLayout>
+                
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnApplyFilter"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="应用筛选"
+                    android:textColor="#FFFFFF"
+                    app:backgroundTint="#3F51B5"
+                    app:cornerRadius="8dp"
+                    app:icon="@android:drawable/ic_menu_search"
+                    app:iconTint="#FFFFFF"/>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- 数据摘要卡片 - 现代化设计 -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="4dp"
+            android:layout_marginBottom="16dp">
+            
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+                
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="12dp">
+                    
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@android:drawable/ic_menu_info_details"
+                        app:tint="#3F51B5"
+                        android:layout_gravity="center_vertical"
+                        android:layout_marginEnd="8dp"/>
+                    
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="数据摘要"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:textColor="#3F51B5"/>
+                </LinearLayout>
+                
+                <!-- 加载进度条 -->
+                <ProgressBar
+                    android:id="@+id/progressBar"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:indeterminate="true"
+                    android:visibility="gone"
+                    android:indeterminateTint="#3F51B5"
+                    android:layout_marginBottom="8dp"/>
+                    
+                <TextView
+                    android:id="@+id/tvDataSummary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="加载中..."
+                    android:textSize="14sp"
+                    android:textColor="#424242"
+                    android:lineSpacingExtra="4dp"/>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- 年龄分布图表卡片 - 现代化设计 -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="4dp"
+            android:layout_marginBottom="16dp">
+            
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+                
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="12dp">
+                    
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@android:drawable/ic_menu_myplaces"
+                        app:tint="#FF5722"
+                        android:layout_gravity="center_vertical"
+                        android:layout_marginEnd="8dp"/>
+                    
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="患者年龄分布"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:textColor="#FF5722"/>
+                </LinearLayout>
+
+                <com.github.mikephil.charting.charts.PieChart
+                    android:id="@+id/ageChart"
+                    android:layout_width="match_parent"
+                    android:layout_height="300dp"/>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- 性别分布图表卡片 - 现代化设计 -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="4dp"
+            android:layout_marginBottom="16dp">
+            
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+                
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="12dp">
+                    
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@android:drawable/ic_menu_myplaces"
+                        app:tint="#009688"
+                        android:layout_gravity="center_vertical"
+                        android:layout_marginEnd="8dp"/>
+                    
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="患者性别分布"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:textColor="#009688"/>
+                </LinearLayout>
+
+                <com.github.mikephil.charting.charts.PieChart
+                    android:id="@+id/genderChart"
+                    android:layout_width="match_parent"
+                    android:layout_height="300dp"/>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- 疾病分布图表卡片 - 现代化设计 -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="4dp"
+            android:layout_marginBottom="16dp">
+            
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+                
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="12dp">
+                    
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@android:drawable/ic_menu_slideshow"
+                        app:tint="#2196F3"
+                        android:layout_gravity="center_vertical"
+                        android:layout_marginEnd="8dp"/>
+                    
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="患者疾病分布"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:textColor="#2196F3"/>
+                </LinearLayout>
+
+                <com.github.mikephil.charting.charts.BarChart
+                    android:id="@+id/diseaseChart"
+                    android:layout_width="match_parent"
+                    android:layout_height="400dp"/>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- 药物处方统计卡片 - 现代化设计 -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="4dp"
+            android:layout_marginBottom="16dp">
+            
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+                
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="12dp">
+                    
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@android:drawable/ic_menu_sort_by_size"
+                        app:tint="#673AB7"
+                        android:layout_gravity="center_vertical"
+                        android:layout_marginEnd="8dp"/>
+                    
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="药物处方统计"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:textColor="#673AB7"/>
+                </LinearLayout>
+
+                <com.github.mikephil.charting.charts.HorizontalBarChart
+                    android:id="@+id/prescriptionChart"
+                    android:layout_width="match_parent"
+                    android:layout_height="400dp"/>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- 全国阿尔茨海默病统计卡片 - 新增 -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/nationalADCardView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="4dp"
+            android:layout_marginBottom="16dp">
+            
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+                
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="12dp">
+                    
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@android:drawable/ic_menu_mapmode"
+                        app:tint="#E91E63"
+                        android:layout_gravity="center_vertical"
+                        android:layout_marginEnd="8dp"/>
+                    
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="全国阿尔茨海默病数据"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:textColor="#E91E63"/>
+                </LinearLayout>
+                
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="查看各省阿尔茨海默病及其他痴呆疾病负担数据"
+                    android:textSize="14sp"
+                    android:textColor="#757575"
+                    android:layout_marginBottom="12dp"/>
+                
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="12dp">
+                    
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="0dp"
+                        android:layout_weight="2"
+                        android:layout_height="wrap_content"
+                        app:cardCornerRadius="8dp"
+                        app:cardElevation="0dp"
+                        app:strokeWidth="1dp"
+                        app:strokeColor="#E0E0E0"
+                        android:layout_marginEnd="8dp">
+                        
+                        <Spinner
+                            android:id="@+id/spinnerADDataType"
+                            android:layout_width="match_parent"
+                            android:layout_height="48dp"
+                            android:paddingStart="12dp"
+                            android:paddingEnd="12dp"
+                            android:background="@null"/>
+                    </com.google.android.material.card.MaterialCardView>
+                    
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnViewProvinceData"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:text="查看"
+                        android:textColor="#FFFFFF"
+                        app:backgroundTint="#E91E63"
+                        app:cornerRadius="8dp"/>
+                </LinearLayout>
+                
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="12dp">
+                    
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="地区筛选:"
+                        android:textSize="14sp"
+                        android:textColor="#757575"
+                        android:layout_gravity="center_vertical"
+                        android:layout_marginEnd="8dp"/>
+                    
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:cardCornerRadius="8dp"
+                        app:cardElevation="0dp"
+                        app:strokeWidth="1dp"
+                        app:strokeColor="#E0E0E0">
+                        
+                        <Spinner
+                            android:id="@+id/spinnerRegion"
+                            android:layout_width="match_parent"
+                            android:layout_height="48dp"
+                            android:paddingStart="12dp"
+                            android:paddingEnd="12dp"
+                            android:background="@null"/>
+                    </com.google.android.material.card.MaterialCardView>
+                </LinearLayout>
+                
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardCornerRadius="8dp"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="1dp"
+                    app:strokeColor="#E0E0E0"
+                    android:layout_marginBottom="8dp">
+                    
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="12dp">
+                        
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="提示"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            android:textColor="#E91E63"
+                            android:layout_marginBottom="4dp"/>
+                            
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="数据为每10万人口的统计率，选择指标后点击查看按钮显示各省数据排名。标化数据已按年龄结构进行标准化处理。"
+                            android:textSize="12sp"
+                            android:textColor="#757575"/>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- 全国性别疾病发病统计卡片 - 新增 -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/genderIncidenceCardView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="4dp"
+            android:layout_marginBottom="16dp">
+            
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+                
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="12dp">
+                    
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@android:drawable/ic_menu_slideshow"
+                        app:tint="#FF9800"
+                        android:layout_gravity="center_vertical"
+                        android:layout_marginEnd="8dp"/>
+                    
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="全国性别疾病发病统计"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:textColor="#FF9800"/>
+                </LinearLayout>
+                
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="性别分类的发病人数、发病率及标化发病率"
+                    android:textSize="14sp"
+                    android:textColor="#757575"
+                    android:layout_marginBottom="12dp"/>
+
+                <!-- 只保留图表用于显示发病人数 -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="发病人数（例）"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="#4CAF50"
+                    android:layout_marginBottom="8dp"/>
+                    
+                <com.github.mikephil.charting.charts.BarChart
+                    android:id="@+id/genderIncidenceChart"
+                    android:layout_width="match_parent"
+                    android:layout_height="250dp"
+                    android:layout_marginBottom="16dp"/>
+                
+                <!-- 添加表格用于显示发病率和标化发病率 -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="发病率数据表（单位：/10万人）"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="#2196F3"
+                    android:layout_marginBottom="8dp"/>
+                
+                <TableLayout
+                    android:id="@+id/genderIncidenceTable"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:stretchColumns="*">
+                    
+                    <!-- 表头 -->
+                    <TableRow
+                        android:background="#E3F2FD"
+                        android:padding="8dp">
+                        
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="性别"
+                            android:textStyle="bold"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                            
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="发病率"
+                            android:textStyle="bold"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                            
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="标化发病率"
+                            android:textStyle="bold"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                    </TableRow>
+                    
+                    <!-- 数据行 - 男性 -->
+                    <TableRow
+                        android:padding="8dp">
+                        
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="男性"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                            
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="148.0（124.8~171.4）"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                            
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="126.5（107.8~145.6）"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                    </TableRow>
+                    
+                    <!-- 数据行 - 女性 -->
+                    <TableRow
+                        android:background="#F5F5F5"
+                        android:padding="8dp">
+                        
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="女性"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                            
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="264.4（229.4~302.5）"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                            
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="171.8（150.1~195.9）"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                    </TableRow>
+                    
+                    <!-- 数据行 - 合计 -->
+                    <TableRow
+                        android:padding="8dp">
+                        
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="合计"
+                            android:textStyle="bold"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                            
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="204.8（176.0~235.5）"
+                            android:textStyle="bold"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                            
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="151.5（131.2~173.2）"
+                            android:textStyle="bold"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                    </TableRow>
+                </TableLayout>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- 全国AD及其他痴呆死亡情况卡片 - 新增 -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/mortalityCardView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="4dp"
+            android:layout_marginBottom="16dp">
+            
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+                
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="12dp">
+                    
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@android:drawable/ic_menu_slideshow"
+                        app:tint="#F44336"
+                        android:layout_gravity="center_vertical"
+                        android:layout_marginEnd="8dp"/>
+                    
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="全国AD及其他痴呆死亡情况"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:textColor="#F44336"/>
+                </LinearLayout>
+                
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="2021年中国AD及其他痴呆的死亡情况"
+                    android:textSize="14sp"
+                    android:textColor="#757575"
+                    android:layout_marginBottom="12dp"/>
+
+                <!-- 只显示死亡人数的图表 -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="死亡人数（例）"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="#F44336"
+                    android:layout_marginBottom="8dp"/>
+                    
+                <com.github.mikephil.charting.charts.BarChart
+                    android:id="@+id/mortalityChart"
+                    android:layout_width="match_parent"
+                    android:layout_height="250dp"
+                    android:layout_marginBottom="16dp"/>
+                
+                <!-- 添加表格用于显示死亡率和标化死亡率 -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="死亡率数据表（单位：/10万人）"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="#F44336"
+                    android:layout_marginBottom="8dp"/>
+                
+                <TableLayout
+                    android:id="@+id/mortalityTable"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:stretchColumns="*">
+                    
+                    <!-- 表头 -->
+                    <TableRow
+                        android:background="#FFEBEE"
+                        android:padding="8dp">
+                        
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="性别"
+                            android:textStyle="bold"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                            
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="死亡率"
+                            android:textStyle="bold"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                            
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="标化死亡率"
+                            android:textStyle="bold"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                    </TableRow>
+                    
+                    <!-- 数据行 - 男性 -->
+                    <TableRow
+                        android:padding="8dp">
+                        
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="男"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                            
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="22.5（5.3~64.0）"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                            
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="25.9（6.2~72.1）"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                    </TableRow>
+                    
+                    <!-- 数据行 - 女性 -->
+                    <TableRow
+                        android:background="#F5F5F5"
+                        android:padding="8dp">
+                        
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="女"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                            
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="47.4（11.9~126.2）"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                            
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="33.9（8.5~89.6）"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                    </TableRow>
+                    
+                    <!-- 数据行 - 合计 -->
+                    <TableRow
+                        android:padding="8dp">
+                        
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="合计"
+                            android:textStyle="bold"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                            
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="34.6（8.8~96.4）"
+                            android:textStyle="bold"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                            
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="30.9（7.8~84.3）"
+                            android:textStyle="bold"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                    </TableRow>
+                </TableLayout>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- 全国AD及其他痴呆患病情况卡片 - 新增 -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/prevalenceCardView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="4dp"
+            android:layout_marginBottom="16dp">
+            
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+                
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="12dp">
+                    
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@android:drawable/ic_menu_slideshow"
+                        app:tint="#9C27B0"
+                        android:layout_gravity="center_vertical"
+                        android:layout_marginEnd="8dp"/>
+                    
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="全国AD及其他痴呆患病情况"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:textColor="#9C27B0"/>
+                </LinearLayout>
+                
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="2021年中国AD及其他痴呆的患病情况"
+                    android:textSize="14sp"
+                    android:textColor="#757575"
+                    android:layout_marginBottom="12dp"/>
+
+                <!-- 只显示患病人数的图表 -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="患病人数（例）"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="#9C27B0"
+                    android:layout_marginBottom="8dp"/>
+                    
+                <com.github.mikephil.charting.charts.BarChart
+                    android:id="@+id/prevalenceChart"
+                    android:layout_width="match_parent"
+                    android:layout_height="250dp"
+                    android:layout_marginBottom="16dp"/>
+                
+                <!-- 添加表格用于显示患病率和标化患病率 -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="患病率数据表（单位：/10万人）"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="#9C27B0"
+                    android:layout_marginBottom="8dp"/>
+                
+                <TableLayout
+                    android:id="@+id/prevalenceTable"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:stretchColumns="*">
+                    
+                    <!-- 表头 -->
+                    <TableRow
+                        android:background="#F3E5F5"
+                        android:padding="8dp">
+                        
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="性别"
+                            android:textStyle="bold"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                            
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="患病率"
+                            android:textStyle="bold"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                            
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="标化患病率"
+                            android:textStyle="bold"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                    </TableRow>
+                    
+                    <!-- 数据行 - 男性 -->
+                    <TableRow
+                        android:padding="8dp">
+                        
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="男性"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                            
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="846.3（706.3~980.9）"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                            
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="731.2（618.5~851.6）"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                    </TableRow>
+                    
+                    <!-- 数据行 - 女性 -->
+                    <TableRow
+                        android:background="#F5F5F5"
+                        android:padding="8dp">
+                        
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="女性"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                            
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="1 558.9（1 341.1~1 801.8）"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                            
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="1 025.1（879.0~1 186.8）"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                    </TableRow>
+                    
+                    <!-- 数据行 - 合计 -->
+                    <TableRow
+                        android:padding="8dp">
+                        
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="合计"
+                            android:textStyle="bold"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                            
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="1 194.2（1 018.3~1 382.7）"
+                            android:textStyle="bold"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                            
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="900.8（770.9~1 043.2）"
+                            android:textStyle="bold"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                    </TableRow>
+                </TableLayout>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- 全国AD及其他痴呆YLL卡片 - 新增 -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/yllCardView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="4dp"
+            android:layout_marginBottom="16dp">
+            
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+                
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="12dp">
+                    
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@android:drawable/ic_menu_slideshow"
+                        app:tint="#00BCD4"
+                        android:layout_gravity="center_vertical"
+                        android:layout_marginEnd="8dp"/>
+                    
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="全国AD及其他痴呆YLL情况"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:textColor="#00BCD4"/>
+                </LinearLayout>
+                
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="2021年中国AD及其他痴呆的YLL（寿命损失年）情况"
+                    android:textSize="14sp"
+                    android:textColor="#757575"
+                    android:layout_marginBottom="12dp"/>
+
+                <!-- 只显示YLL数的图表 -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="YLL数（人年）"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="#00BCD4"
+                    android:layout_marginBottom="8dp"/>
+                    
+                <com.github.mikephil.charting.charts.BarChart
+                    android:id="@+id/yllChart"
+                    android:layout_width="match_parent"
+                    android:layout_height="250dp"
+                    android:layout_marginBottom="16dp"/>
+                
+                <!-- 添加表格用于显示YLL率和标化YLL率 -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="YLL率数据表（单位：/10万人）"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="#00BCD4"
+                    android:layout_marginBottom="8dp"/>
+                
+                <TableLayout
+                    android:id="@+id/yllTable"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:stretchColumns="*">
+                    
+                    <!-- 表头 -->
+                    <TableRow
+                        android:background="#E0F7FA"
+                        android:padding="8dp">
+                        
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="性别"
+                            android:textStyle="bold"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                            
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="YLL率"
+                            android:textStyle="bold"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                            
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="标化YLL率"
+                            android:textStyle="bold"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                    </TableRow>
+                    
+                    <!-- 数据行 - 男性 -->
+                    <TableRow
+                        android:padding="8dp">
+                        
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="男性"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                            
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="328.2（76.2~942.2）"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                            
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="320.3（77.5~905.3）"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                    </TableRow>
+                    
+                    <!-- 数据行 - 女性 -->
+                    <TableRow
+                        android:background="#F5F5F5"
+                        android:padding="8dp">
+                        
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="女性"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                            
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="609.5（154.6~1 643.4）"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                            
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="415.9（105.5~1 113.5）"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                    </TableRow>
+                    
+                    <!-- 数据行 - 合计 -->
+                    <TableRow
+                        android:padding="8dp">
+                        
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="合计"
+                            android:textStyle="bold"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                            
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="465.5（116.0~1 312.2）"
+                            android:textStyle="bold"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                            
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="377.5（96.7~1 056.5）"
+                            android:textStyle="bold"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                    </TableRow>
+                </TableLayout>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- 全国AD及其他痴呆YLD卡片 - 新增 -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/yldCardView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="4dp"
+            android:layout_marginBottom="16dp">
+            
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+                
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="12dp">
+                    
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@android:drawable/ic_menu_slideshow"
+                        app:tint="#4CAF50"
+                        android:layout_gravity="center_vertical"
+                        android:layout_marginEnd="8dp"/>
+                    
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="全国AD及其他痴呆YLD情况"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:textColor="#4CAF50"/>
+                </LinearLayout>
+                
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="2021年中国AD及其他痴呆的YLD（伤残生命年）情况"
+                    android:textSize="14sp"
+                    android:textColor="#757575"
+                    android:layout_marginBottom="12dp"/>
+
+                <!-- 只显示YLD数的图表 -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="YLD数（人年）"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="#4CAF50"
+                    android:layout_marginBottom="8dp"/>
+                    
+                <com.github.mikephil.charting.charts.BarChart
+                    android:id="@+id/yldChart"
+                    android:layout_width="match_parent"
+                    android:layout_height="250dp"
+                    android:layout_marginBottom="16dp"/>
+                
+                <!-- 添加表格用于显示YLD率和标化YLD率 -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="YLD率数据表（单位：/10万人）"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="#4CAF50"
+                    android:layout_marginBottom="8dp"/>
+                
+                <TableLayout
+                    android:id="@+id/yldTable"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:stretchColumns="*">
+                    
+                    <!-- 表头 -->
+                    <TableRow
+                        android:background="#E8F5E9"
+                        android:padding="8dp">
+                        
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="性别"
+                            android:textStyle="bold"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                            
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="YLD率"
+                            android:textStyle="bold"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                            
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="标化YLD率"
+                            android:textStyle="bold"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                    </TableRow>
+                    
+                    <!-- 数据行 - 男性 -->
+                    <TableRow
+                        android:padding="8dp">
+                        
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="男性"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                            
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="162.7（112.3~218.6）"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                            
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="143.7（99.6~192.1）"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                    </TableRow>
+                    
+                    <!-- 数据行 - 女性 -->
+                    <TableRow
+                        android:background="#F5F5F5"
+                        android:padding="8dp">
+                        
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="女性"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                            
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="327.6（224.0~439.0）"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                            
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="216.4（148.0~288.9）"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                    </TableRow>
+                    
+                    <!-- 数据行 - 合计 -->
+                    <TableRow
+                        android:padding="8dp">
+                        
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="合计"
+                            android:textStyle="bold"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                            
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="243.2（168.3~325.6）"
+                            android:textStyle="bold"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                            
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="185.6（128.0~246.8）"
+                            android:textStyle="bold"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                    </TableRow>
+                </TableLayout>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- 全国AD及其他痴呆DALY卡片 - 新增 -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/dalyCardView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="4dp"
+            android:layout_marginBottom="16dp">
+            
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+                
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="12dp">
+                    
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@android:drawable/ic_menu_slideshow"
+                        app:tint="#FF9800"
+                        android:layout_gravity="center_vertical"
+                        android:layout_marginEnd="8dp"/>
+                    
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="全国AD及其他痴呆DALY情况"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:textColor="#FF9800"/>
+                </LinearLayout>
+                
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="2021年中国AD及其他痴呆的DALY（伤残调整生命年）情况"
+                    android:textSize="14sp"
+                    android:textColor="#757575"
+                    android:layout_marginBottom="12dp"/>
+
+                <!-- 只显示DALY数的图表 -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="DALY数（人年）"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="#FF9800"
+                    android:layout_marginBottom="8dp"/>
+                    
+                <com.github.mikephil.charting.charts.BarChart
+                    android:id="@+id/dalyChart"
+                    android:layout_width="match_parent"
+                    android:layout_height="250dp"
+                    android:layout_marginBottom="16dp"/>
+                
+                <!-- 添加表格用于显示DALY率和标化DALY率 -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="DALY率数据表（单位：/10万人）"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="#FF9800"
+                    android:layout_marginBottom="8dp"/>
+                
+                <TableLayout
+                    android:id="@+id/dalyTable"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:stretchColumns="*">
+                    
+                    <!-- 表头 -->
+                    <TableRow
+                        android:background="#FFF3E0"
+                        android:padding="8dp">
+                        
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="性别"
+                            android:textStyle="bold"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                            
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="DALY率"
+                            android:textStyle="bold"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                            
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="标化DALY率"
+                            android:textStyle="bold"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                    </TableRow>
+                    
+                    <!-- 数据行 - 男性 -->
+                    <TableRow
+                        android:padding="8dp">
+                        
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="男性"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                            
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="490.2（233.6~1 097.4）"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                            
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="463.4（214.4~1 045.4）"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                    </TableRow>
+                    
+                    <!-- 数据行 - 女性 -->
+                    <TableRow
+                        android:background="#F5F5F5"
+                        android:padding="8dp">
+                        
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="女性"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                            
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="936.0（455.5~1 950.3）"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                            
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="631.6（305.0~1 308.1）"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                    </TableRow>
+                    
+                    <!-- 数据行 - 合计 -->
+                    <TableRow
+                        android:padding="8dp">
+                        
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="合计"
+                            android:textStyle="bold"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                            
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="707.9（347.7~1 560.0）"
+                            android:textStyle="bold"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                            
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="562.4（270.4~1 227.8）"
+                            android:textStyle="bold"
+                            android:textColor="#333333"
+                            android:gravity="center"/>
+                    </TableRow>
+                </TableLayout>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+    </LinearLayout>
+</ScrollView>

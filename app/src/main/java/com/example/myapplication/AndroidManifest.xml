@@ -1,0 +1,4 @@
+<activity android:name=".MyPatientsActivity"
+    android:exported="false" />
+<activity android:name=".ScheduleActivity"
+    android:exported="false" /> 

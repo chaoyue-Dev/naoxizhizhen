@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#F5F9FF"
+    tools:context=".MyPatientsActivity">
+
+    <!-- 工具栏 - 确保白字显示 -->
+<androidx.appcompat.widget.Toolbar
+android:id="@+id/toolbar"
+android:layout_width="match_parent"
+android:layout_height="?attr/actionBarSize"
+android:background="@color/medical_blue"
+android:elevation="6dp"
+app:title="我的患者"
+app:titleTextColor="@android:color/white"
+app:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"/>
+
+    <!-- 搜索框美化 - 使用现有资源 -->
+    <EditText
+        android:id="@+id/et_search"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="8dp"
+        android:background="@android:drawable/editbox_background"
+        android:drawableStart="@android:drawable/ic_menu_search"
+        android:drawablePadding="8dp"
+        android:drawableTint="@color/medical_blue"
+        android:hint="搜索患者..."
+        android:textColorHint="#880277BD"
+        android:inputType="text"
+        android:paddingStart="12dp"
+        android:textColor="@android:color/black"
+        android:textSize="16sp"/>
+
+    <!-- 内容区域 -->
+    <FrameLayout
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:paddingBottom="8dp">
+
+    <!-- 患者列表 - 优化边距 -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recycler_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:paddingHorizontal="8dp"
+        android:paddingVertical="4dp"
+        android:scrollbars="vertical"
+        tools:listitem="@layout/item_patient"/>
+
+    <!-- 进度条 -->
+    <ProgressBar
+        android:id="@+id/progress_bar"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_gravity="center"
+        android:indeterminate="true"
+        android:indeterminateTint="@color/medical_blue"
+        android:visibility="gone"/>
+
+    <!-- 空状态优化 - 仅用现有文本 -->
+    <TextView
+        android:id="@+id/tv_empty_list"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:gravity="center"
+        android:lineSpacingMultiplier="1.2"
+        android:padding="24dp"
+        android:text="当前没有患者记录\n您可以通过右下角按钮添加"
+        android:textColor="@color/medical_blue_dark"
+        android:textSize="18sp"
+        android:visibility="gone"/>
+
+    </FrameLayout>
+
+    </LinearLayout>

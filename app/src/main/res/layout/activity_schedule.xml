@@ -1,0 +1,320 @@
+<!-- activity_schedule.xml -->
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F8FAFF"
+    tools:context=".ScheduleActivity">
+
+    <!-- 顶部应用栏 - 增加阴影和固定高度 -->
+    <com.google.android.material.appbar.AppBarLayout
+    android:id="@+id/app_bar_layout"
+    android:layout_width="match_parent"
+    android:layout_height="?attr/actionBarSize"
+    android:background="@color/colorPrimary"
+    android:elevation="8dp"
+    android:stateListAnimator="@null">
+
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/colorPrimary"
+        app:contentInsetStart="0dp"
+        app:titleTextColor="@android:color/white">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingStart="4dp">
+
+            <!-- 返回按钮（固定宽度） -->
+            <ImageButton
+                android:id="@+id/btn_back"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="返回"
+                android:src="@drawable/ic_back"
+                app:tint="@android:color/white" />
+
+            <!-- 居中标题（核心修改） -->
+            <TextView
+                android:id="@+id/tv_toolbar_title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="医生工作站"
+                android:textColor="@android:color/white"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:ellipsize="end"
+                android:maxLines="1"/>
+
+            <!-- 右侧对称占位（关键3：平衡布局） -->
+            <View
+                android:layout_width="48dp"
+                android:layout_height="48dp"/>
+        </LinearLayout>
+    </androidx.appcompat.widget.Toolbar>
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <!-- 主要内容 - 优化滚动性能 -->
+    <androidx.core.widget.NestedScrollView
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <!-- 日期卡片 - 统一卡片样式 -->
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        app:cardBackgroundColor="@android:color/white"
+        app:cardCornerRadius="16dp"
+    app:strokeColor="#10000000"
+    app:strokeWidth="1dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- 日期选择器优化 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <!-- 日期显示优化 -->
+            <Button
+                android:id="@+id/btn_prev_day"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:contentDescription="前一天"
+                app:icon="@drawable/ic_arrow_left"
+                app:iconSize="20dp"
+                app:iconTint="@color/colorPrimary"
+                app:strokeColor="@color/backgroundCard"
+                app:strokeWidth="1dp" />
+
+            <TextView
+                android:id="@+id/tv_current_date"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:padding="12dp"
+                android:text="2023年5月1日 星期一"
+                android:textColor="@color/textPrimary"
+                android:textSize="16sp"
+            android:background="?attr/selectableItemBackground"
+            android:textStyle="bold"/>
+
+            <Button
+                android:id="@+id/btn_next_day"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:contentDescription="后一天"
+                app:icon="@drawable/ic_arrow_right"
+                app:iconSize="20dp"
+                app:iconTint="@color/colorPrimary"
+                app:strokeColor="@color/backgroundCard"
+                app:strokeWidth="1dp"/>
+        </LinearLayout>
+    </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+        <!-- 筛选卡片 - 优化输入体验 -->
+    <com.google.android.material.card.MaterialCardView
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="8dp"
+    app:cardBackgroundColor="@android:color/white"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="1dp"
+    app:strokeColor="#10000000"
+    app:strokeWidth="1dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- 科室选择优化 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="科室："
+                android:textColor="@color/textSecondary"
+                android:textSize="14sp"
+            android:layout_marginEnd="8dp"/>
+
+            <Spinner
+                android:id="@+id/spinner_department"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_spinner"
+            android:popupBackground="@android:color/white"
+            android:spinnerMode="dropdown"
+            android:paddingStart="12dp"/>
+        </LinearLayout>
+
+        <!-- 搜索栏优化 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <EditText
+                android:id="@+id/et_doctor_search"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+            android:layout_weight="1"
+            android:hint="医生姓名"
+            android:imeOptions="actionSearch"
+            android:inputType="text"
+            android:background="@drawable/bg_edit_text"
+            android:textColor="@color/textPrimary"
+            android:textSize="14sp"
+            android:paddingHorizontal="12dp"/>
+
+            <!-- 按钮组优化 -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btn_search"
+                    style="@style/Widget.MaterialComponents.Button"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:backgroundTint="@color/colorPrimary"
+                    android:text="搜索"
+                    android:textColor="@android:color/white"
+                    android:textSize="14sp"
+                    android:paddingHorizontal="16dp"/>
+
+                <Button
+                    android:id="@+id/btn_clear_search"
+                    style="@style/Widget.MaterialComponents.Button.TextButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:text="清除"
+                    android:textColor="@color/textSecondary"
+                    android:textSize="14sp"
+                    android:layout_marginStart="8dp"/>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+        <!-- 排班列表卡片 - 优化空状态 -->
+    <com.google.android.material.card.MaterialCardView
+    android:layout_width="match_parent"
+    android:layout_height="400dp"
+        app:cardBackgroundColor="@android:color/white"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="1dp"
+        app:strokeColor="#10000000"
+        app:strokeWidth="1dp">
+
+    <FrameLayout
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- 列表头优化 -->
+    <TextView
+        android:id="@+id/tv_schedule_count"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:background="#F8F9FA"
+        android:gravity="center_vertical"
+        android:paddingStart="16dp"
+        android:text="0条记录"
+        android:textColor="@color/textSecondary"
+        android:textSize="14sp"/>
+
+    <!-- 列表优化 -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_schedules"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="48dp"
+        android:clipToPadding="false"
+        android:padding="8dp"
+        android:scrollbars="vertical"
+        tools:listitem="@layout/item_schedule"/>
+
+    <!-- 加载状态优化 -->
+    <ProgressBar
+        android:id="@+id/progress_bar"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_gravity="center"
+        android:indeterminateTint="@color/colorPrimary"
+        android:visibility="gone"/>
+
+    <!-- 空状态优化 -->
+    <LinearLayout
+        android:id="@+id/layout_empty_state"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="24dp"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:drawableTop="@drawable/ic_no_data"
+        android:drawableTint="@color/textSecondary"
+        android:drawablePadding="8dp"
+        android:text="暂无排班数据"
+        android:textColor="@color/textPrimary"
+        android:textSize="16sp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:gravity="center"
+            android:text="请尝试：\n• 选择其他日期\n• 更换科室筛选\n• 清除搜索条件"
+            android:textColor="@color/textSecondary"
+            android:textSize="14sp"
+            android:lineSpacingMultiplier="1.3"/>
+    </LinearLayout>
+    </FrameLayout>
+        </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+        </androidx.coordinatorlayout.widget.CoordinatorLayout>

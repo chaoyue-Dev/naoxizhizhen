@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    app:cardBackgroundColor="@color/backgroundCard"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="2dp"
+    android:layout_marginHorizontal="16dp"
+    android:layout_marginVertical="8dp">
+
+    <LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:divider="@drawable/divider"
+    android:dividerPadding="16dp"
+    android:showDividers="middle">
+
+    <!-- 标题栏优化 -->
+    <LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="?attr/actionBarSize"
+    android:background="@color/colorPrimary"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="16dp">
+
+    <TextView
+        android:id="@+id/tv_dialog_title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:text="患者列表"
+        android:textColor="@color/white"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.02"/>
+
+    <ImageButton
+        android:id="@+id/btn_close"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="关闭"
+        android:src="@drawable/ic_close"
+    app:tint="@color/white"/>
+    </LinearLayout>
+
+    <!-- 统计信息优化 -->
+    <com.google.android.material.card.MaterialCardView
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="16dp"
+    android:layout_marginVertical="8dp"
+    app:cardCornerRadius="8dp"
+    app:strokeColor="#10000000"
+    app:strokeWidth="1dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="12dp"
+        android:gravity="center_vertical">
+
+        <ImageView
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:src="@drawable/ic_people"
+            app:tint="@color/colorPrimary"/>
+
+        <TextView
+            android:id="@+id/tv_patient_count"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:text="共有 12 名患者"
+            android:textColor="@color/textPrimary"
+            android:textSize="16sp"/>  <!-- 增大字号 -->
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>
+
+    <!-- 列表优化 -->
+    <FrameLayout
+    android:layout_width="match_parent"
+    android:layout_height="300dp"
+        android:minHeight="200dp">
+
+    <androidx.recyclerview.widget.RecyclerView
+    android:id="@+id/rv_patients"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipToPadding="false"
+    android:padding="8dp"
+    android:scrollbars="vertical"/>  <!-- 显示滚动条 -->
+
+    <ProgressBar
+    android:id="@+id/progress_bar"
+    android:layout_width="48dp"
+    android:layout_height="48dp"
+    android:layout_gravity="center"
+    android:indeterminateTint="@color/colorPrimary"
+    android:visibility="gone"/>
+
+        <!-- 空状态优化 -->
+    <LinearLayout
+    android:id="@+id/layout_empty_state"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:visibility="gone">
+
+    <ImageView
+        android:layout_width="80dp"
+        android:layout_height="80dp"
+        android:layout_marginBottom="16dp"
+        android:src="@drawable/ic_no_data"
+        app:tint="@color/textSecondary"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="暂无患者数据"
+        android:textColor="@color/textPrimary"
+        android:textSize="16sp"
+        android:textStyle="bold"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="请先添加患者信息"
+        android:textColor="@color/textSecondary"
+        android:textSize="14sp"/>
+    </LinearLayout>
+        </FrameLayout>
+
+    <!-- 底部按钮优化 -->
+    <LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="end"
+    android:orientation="horizontal"
+    android:padding="16dp">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_close_patient_list"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:backgroundTint="@color/colorPrimary"
+            android:minWidth="120dp"
+            android:text="关闭"
+            android:textColor="@color/white"
+            app:cornerRadius="24dp"
+            app:icon="@drawable/ic_close"
+            app:iconGravity="textStart"
+            app:iconSize="20dp"
+            app:iconTint="@color/white"
+            android:paddingStart="16dp"
+            android:paddingEnd="24dp"
+            android:drawablePadding="8dp"/>
+     </LinearLayout>
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>

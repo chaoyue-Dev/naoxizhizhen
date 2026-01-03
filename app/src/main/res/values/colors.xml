@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="purple_200">#FFBB86FC</color>
+    <color name="purple_500">#FF6200EE</color>
+    <color name="purple_700">#FF3700B3</color>
+    <color name="teal_200">#FF03DAC5</color>
+    <color name="teal_700">#FF018786</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="black">#FF000000</color>
+
+    <color name="colorPrimaryDark">#303F9F</color>
+    <color name="colorPrimaryLight">#C5CAE9</color>
+    <color name="colorAccent">#FF4081</color>
+    <color name="backgroundMain">#F5F5F5</color>
+    <color name="backgroundCard">#FFFFFF</color>
+    <color name="backgroundSecondary">#EEEEEE</color>
+    <color name="textPrimary">#212121</color>
+    <color name="textSecondary">#757575</color>
+    <color name="rippleColor">#E0E0E0</color>
+    <color name="medical_blue_light">#E8EAF6</color>
+    <color name="medical_green_light">#E8F5E9</color>
+    <color name="statusAvailable">#4CAF50</color>
+    <color name="statusFull">#F44336</color>
+    <color name="statusCancelled">#FF9800</color>
+    <color name="statusWaiting">#2196F3</color>
+    <color name="status_expired">#9E9E9E</color>
+    <color name="divider">#E0E0E0</color>
+
+    <!-- 医疗主题颜色 -->
+    <color name="medical_blue">#3F51B5</color>
+    <color name="colorPrimary">#3F51B5</color>
+    <color name="medical_blue_dark">#303F9F</color>
+    <color name="medical_light_blue">#4FC3F7</color>
+    <color name="medical_cyan">#00BCD4</color>
+    <color name="medical_mint">#26A69A</color>
+    <color name="medical_green">#2E7D32</color>
+    <color name="medical_red">#D32F2F</color>
+    <color name="medical_pink">#EC407A</color>
+    <color name="medical_purple">#7B1FA2</color>
+    <color name="medical_grey_light">#ECEFF1</color>
+    <color name="medical_card_bg">#E1F5FE</color>
+    <color name="my_light_primary">#3F51B5</color>
+
+    <color name="your_text_color">#FFFFFFFF</color>
+    <color name="your_button_color">#FF03DAC5</color>
+    <color name="card_background">#FFFFFFFF</color>
+    
+    <!-- 文字颜色 -->
+    <color name="textHint">#BDBDBD</color>
+    
+    <!-- 状态颜色 -->
+    <color name="error">#F44336</color>
+    <color name="success">#4CAF50</color>
+    <color name="warning">#FFC107</color>
+    <color name="info">#2196F3</color>
+
+</resources>
